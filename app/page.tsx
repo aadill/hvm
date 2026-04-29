@@ -64,8 +64,10 @@ export default function Home() {
         : "Login successful. Welcome to HVM.",
     });
 
+    window.sessionStorage.setItem("hvm-authenticated", "true");
+
     startTransition(() => {
-      router.push("/introduction");
+      router.replace("/introduction");
     });
   };
 

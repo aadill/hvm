@@ -3,19 +3,19 @@
 import { useMemo, useState } from "react";
 import { DEFAULT_DATE_RANGE, getMonthRatio, scaleDisplayValue, sliceMonths } from "../../components/date-filter-utils";
 import { DashboardShell } from "../../components/dashboard-shell";
-import { ExportEntitiesSummary, ExportFunnelChart, ExportLabeledDonutChart, ExportLineChart } from "../../components/export-visuals";
+import { ExportEntitiesSummary, ExportFunnelChart, ExportLabeledDonutChart, ExportLineChart, ExportStackedBarChart } from "../../components/export-visuals";
 import { CartesianGrid, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 
 const entityTabs = [
-  "SSMC",
-  "SEHA",
-  "SEHA Clinics",
-  "PureLab",
-  "Daman",
-  "Rafed",
-  "TMO",
-  "One Health",
-  "TLC",
+  "Entity 1",
+  "Entity 2",
+  "Entity 3",
+  "Entity 4",
+  "Entity 5",
+  "Entity 6",
+  "Entity 7",
+  "Entity 8",
+  "Entity 9",
 ];
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -138,11 +138,11 @@ const regionData: Record<RegionKey, RegionData> = {
       { label: "At-risk", value: 22, color: "#ff1f3d", x: 38, y: 22, size: 72 },
     ],
     entities: [
-      { name: "SSMC", patients: 52, revenue: 110 },
-      { name: "SKMC", patients: 71, revenue: 93 },
-      { name: "Tawam", patients: 56, revenue: 92 },
-      { name: "Al Ain", patients: 82, revenue: 142 },
-      { name: "Corniche", patients: 62, revenue: 96 },
+      { name: "Entity 1", patients: 52, revenue: 110 },
+      { name: "Entity 2", patients: 71, revenue: 93 },
+      { name: "Entity 3", patients: 56, revenue: 92 },
+      { name: "Entity 4", patients: 82, revenue: 142 },
+      { name: "Entity 5", patients: 62, revenue: 96 },
     ],
   },
   "abu-dhabi": {
@@ -189,11 +189,11 @@ const regionData: Record<RegionKey, RegionData> = {
       { label: "At-risk", value: 19, color: "#ff1f3d", x: 40, y: 21, size: 68 },
     ],
     entities: [
-      { name: "SSMC", patients: 45, revenue: 98 },
-      { name: "SKMC", patients: 63, revenue: 89 },
-      { name: "Mafraq", patients: 51, revenue: 85 },
-      { name: "Corniche", patients: 74, revenue: 135 },
-      { name: "Cleveland", patients: 59, revenue: 93 },
+      { name: "Entity 1", patients: 45, revenue: 98 },
+      { name: "Entity 2", patients: 63, revenue: 89 },
+      { name: "Entity 3", patients: 51, revenue: 85 },
+      { name: "Entity 4", patients: 74, revenue: 135 },
+      { name: "Entity 5", patients: 59, revenue: 93 },
     ],
   },
   "al-ain": {
@@ -206,18 +206,18 @@ const regionData: Record<RegionKey, RegionData> = {
       { title: "Campaigns", value: "1", icon: "/overview-announcement.png" },
     ],
     patientBars: [
-      { month: "Jan", stopper: 430, dropper: 780, tooltip: "Jan Al Ain: 1.21K" },
-      { month: "Feb", stopper: 620, dropper: 1080, tooltip: "Feb Al Ain: 1.70K" },
-      { month: "Mar", stopper: 410, dropper: 840, tooltip: "Mar Al Ain: 1.25K" },
-      { month: "Apr", stopper: 470, dropper: 920, tooltip: "Apr Al Ain: 1.39K" },
-      { month: "May", stopper: 420, dropper: 760, tooltip: "May Al Ain: 1.18K" },
-      { month: "Jun", stopper: 520, dropper: 880, tooltip: "Jun Al Ain: 1.40K" },
-      { month: "Jul", stopper: 460, dropper: 930, tooltip: "Jul Al Ain: 1.39K" },
-      { month: "Aug", stopper: 390, dropper: 690, tooltip: "Aug Al Ain: 1.08K" },
-      { month: "Sep", stopper: 520, dropper: 980, tooltip: "Sep Al Ain: 1.50K" },
-      { month: "Oct", stopper: 410, dropper: 820, tooltip: "Oct Al Ain: 1.23K" },
-      { month: "Nov", stopper: 310, dropper: 1020, tooltip: "Nov Al Ain: 1.33K" },
-      { month: "Dec", stopper: 330, dropper: 890, tooltip: "Dec Al Ain: 1.22K" },
+      { month: "Jan", stopper: 430, dropper: 780, tooltip: "Jan Entity 7: 1.21K" },
+      { month: "Feb", stopper: 620, dropper: 1080, tooltip: "Feb Entity 7: 1.70K" },
+      { month: "Mar", stopper: 410, dropper: 840, tooltip: "Mar Entity 7: 1.25K" },
+      { month: "Apr", stopper: 470, dropper: 920, tooltip: "Apr Entity 7: 1.39K" },
+      { month: "May", stopper: 420, dropper: 760, tooltip: "May Entity 7: 1.18K" },
+      { month: "Jun", stopper: 520, dropper: 880, tooltip: "Jun Entity 7: 1.40K" },
+      { month: "Jul", stopper: 460, dropper: 930, tooltip: "Jul Entity 7: 1.39K" },
+      { month: "Aug", stopper: 390, dropper: 690, tooltip: "Aug Entity 7: 1.08K" },
+      { month: "Sep", stopper: 520, dropper: 980, tooltip: "Sep Entity 7: 1.50K" },
+      { month: "Oct", stopper: 410, dropper: 820, tooltip: "Oct Entity 7: 1.23K" },
+      { month: "Nov", stopper: 310, dropper: 1020, tooltip: "Nov Entity 7: 1.33K" },
+      { month: "Dec", stopper: 330, dropper: 890, tooltip: "Dec Entity 7: 1.22K" },
     ],
     revenueSeries: [22, 74, 58, 102, 140, 138, 188, 242, 306, 298, 284, 290],
     dropoff: [
@@ -240,10 +240,10 @@ const regionData: Record<RegionKey, RegionData> = {
       { label: "At-risk", value: 18, color: "#ff1f3d", x: 39, y: 22, size: 64 },
     ],
     entities: [
-      { name: "Tawam", patients: 38, revenue: 62 },
-      { name: "Al Ain", patients: 52, revenue: 83 },
-      { name: "Salma", patients: 33, revenue: 55 },
-      { name: "Al Wagan", patients: 27, revenue: 42 },
+      { name: "Entity 6", patients: 38, revenue: 62 },
+      { name: "Entity 7", patients: 52, revenue: 83 },
+      { name: "Entity 8", patients: 33, revenue: 55 },
+      { name: "Entity 9", patients: 27, revenue: 42 },
     ],
   },
   "al-dhafra": {
@@ -372,7 +372,7 @@ export default function CampaignSubConditionPage() {
         { label: "Sub Condition Details" },
       ]}
       entityTabs={entityTabs}
-      activeEntityTab="SSMC"
+      activeEntityTab="Entity 1"
       activeNav="subCondition"
       headerTabsClassName="overviewTabs"
       bodyClassName="subConditionBody"
@@ -475,17 +475,17 @@ export default function CampaignSubConditionPage() {
             <span className="legend acquire">Stopper</span>
             <span className="legend target">Dropper</span>
           </div>
-          <div className="subConditionStackedChart">
-            <div className="subConditionChartGrid" />
-            {visiblePatientBars.map((item) => (
-              <div key={item.month} className="subConditionBarGroup">
-                <div className="subConditionStackedBars" title={item.tooltip}>
-                  <div className="subConditionBar dropper" style={{ height: `${(item.dropper / 5000) * 100}%` }} />
-                  <div className="subConditionBar stopper" style={{ height: `${(item.stopper / 5000) * 100}%` }} />
-                </div>
-                <span>{item.month}</span>
-              </div>
-            ))}
+          <div className="subConditionStackedChart rechartsStackedChart">
+            <ExportStackedBarChart
+              data={visiblePatientBars.map((item) => ({
+                label: item.month,
+                stopper: item.stopper,
+                dropper: item.dropper,
+                tooltip: item.tooltip,
+              }))}
+              max={5000}
+              height={245}
+            />
           </div>
         </section>
 

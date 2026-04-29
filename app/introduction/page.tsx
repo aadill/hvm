@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { DashboardShell } from "../../components/dashboard-shell";
 
-const navPills = ["ALL", "SEHA", "SEHA Clinics", "SSMC"];
-
 const moduleCards = [
   { title: "ABC of HVM", subtitle: "Introduction to HVM", href: "/introduction" },
   { title: "ACQUIRE", subtitle: "New Patients", href: "/overview" },
@@ -19,8 +17,6 @@ export default function IntroductionPage() {
       pageClassName="introPage"
       title="Introduction to HVM"
       breadcrumbCurrent="Introduction to HVM"
-      entityTabs={navPills}
-      activeEntityTab="ALL"
       activeNav="introduction"
       bodyClassName="introContent"
     >

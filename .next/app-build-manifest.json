@@ -16,15 +16,30 @@
       "static/chunks/main-app.js",
       "static/chunks/app/introduction/page.js"
     ],
+    "/overview/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/overview/page.js"
+    ],
+    "/campaign-calendar/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/campaign-calendar/page.js"
+    ],
+    "/lifestage-overview/[stage]/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/lifestage-overview/[stage]/page.js"
+    ],
     "/campaign-sub-condition/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/campaign-sub-condition/page.js"
     ],
-    "/overview/page": [
+    "/campaign-details/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/overview/page.js"
+      "static/chunks/app/campaign-details/page.js"
     ]
   }
 }

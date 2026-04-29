@@ -3,11 +3,18 @@
 import { useId } from "react";
 
 import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
   Cell,
+  ComposedChart,
   Funnel,
   FunnelChart,
   LabelList,
+  Line,
+  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -79,6 +86,24 @@ type FunnelDatum = {
   revenue: string;
   width: number;
   fill?: string;
+};
+
+type GroupedBarDatum = {
+  label: string;
+  actual: number;
+  target: number;
+};
+
+type HorizontalBarDatum = {
+  label: string;
+  value: number;
+};
+
+type StackedBarDatum = {
+  label: string;
+  stopper: number;
+  dropper: number;
+  tooltip?: string;
 };
 
 function BubbleTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: BubbleDatum }> }) {
@@ -195,42 +220,51 @@ export function ExportLineChart({
   showDots?: boolean;
 }) {
   const gradientId = useId().replace(/:/g, "");
-  const p = 20;
-  const x = (i: number) => p + (i / Math.max(values.length - 1, 1)) * (width - p * 2);
-  const y = (v: number) => height - p - (v / max) * (height - p * 2);
-  const path = values.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join(" ");
-  const areaPath = `${path} L ${x(values.length - 1)} ${height - p} L ${x(0)} ${height - p} Z`;
+  const data = values.map((value, index) => ({
+    label: labels?.[index] ?? `Point ${index + 1}`,
+    value,
+  }));
 
   return (
-    <svg className="linechart" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
-      <defs>
-        <linearGradient id={`lineArea-${gradientId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.34" />
-          <stop offset="58%" stopColor={color} stopOpacity="0.12" />
-          <stop offset="100%" stopColor={color} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {[0, 1, 2, 3].map((i) => (
-        <line
-          key={i}
-          className="grid-line"
-          x1={p}
-          y1={p + (i * (height - p * 2)) / 3}
-          x2={width - p}
-          y2={p + (i * (height - p * 2)) / 3}
-        />
-      ))}
-      {area ? <path d={areaPath} fill={`url(#lineArea-${gradientId})`} /> : null}
-      <path d={path} fill="none" stroke={color} strokeWidth="2" />
-      {showDots
-        ? values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r="2.5" fill={color} />)
-        : null}
-      {labels?.map((label, i) => (
-        <text key={label} className="tick" x={x(i)} y={height - 5} textAnchor="middle">
-          {label}
-        </text>
-      ))}
-    </svg>
+    <div className="linechart rechartsChart" style={{ minHeight: height }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart data={data} margin={{ top: 8, right: 10, bottom: 2, left: -22 }}>
+          <defs>
+            <linearGradient id={`lineArea-${gradientId}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={color} stopOpacity="0.34" />
+              <stop offset="58%" stopColor={color} stopOpacity="0.12" />
+              <stop offset="100%" stopColor={color} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+          <XAxis dataKey="label" tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} interval={0} />
+          <YAxis domain={[0, max]} tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} width={34} />
+          <Tooltip cursor={{ stroke: "#8cbbe8", strokeDasharray: "4 4" }} />
+          {area ? (
+            <Area
+              type="monotone"
+              dataKey="value"
+              stroke={color}
+              strokeWidth={2.4}
+              fill={`url(#lineArea-${gradientId})`}
+              dot={showDots ? { r: 3, fill: color, strokeWidth: 0 } : false}
+              activeDot={{ r: 5 }}
+              name="Value"
+            />
+          ) : (
+            <Line
+              type="monotone"
+              dataKey="value"
+              stroke={color}
+              strokeWidth={2.4}
+              dot={showDots ? { r: 3, fill: color, strokeWidth: 0 } : false}
+              activeDot={{ r: 5 }}
+              name="Value"
+            />
+          )}
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
@@ -248,47 +282,48 @@ export function ExportMultiLineChart({
   height?: number;
 }) {
   const gradientSeed = useId().replace(/:/g, "");
-  const p = 20;
   const maxY = Math.max(...series.flat(), 0) + 10;
-  const x = (i: number) => p + (i / Math.max(labels.length - 1, 1)) * (width - p * 2);
-  const y = (v: number) => height - p - (v / maxY) * (height - p * 2);
+  const data = labels.map((label, index) => ({
+    label,
+    ...series.reduce<Record<string, number>>((acc, row, rowIndex) => {
+      acc[`series${rowIndex + 1}`] = row[index] ?? 0;
+      return acc;
+    }, {}),
+  }));
+
   return (
-    <svg className="linechart" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
-      <defs>
-        {colors.map((color, index) => (
-          <linearGradient key={color + index} id={`multiLineArea-${gradientSeed}-${index}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.34" />
-            <stop offset="58%" stopColor={color} stopOpacity="0.12" />
-            <stop offset="100%" stopColor={color} stopOpacity="0" />
-          </linearGradient>
-        ))}
-      </defs>
-      {[0, 1, 2, 3].map((i) => (
-        <line
-          key={i}
-          className="grid-line"
-          x1={p}
-          y1={p + (i * (height - p * 2)) / 3}
-          x2={width - p}
-          y2={p + (i * (height - p * 2)) / 3}
-        />
-      ))}
-      {series.map((row, rowIndex) => {
-        const d = row.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join(" ");
-        const areaD = `${d} L ${x(row.length - 1)} ${height - p} L ${x(0)} ${height - p} Z`;
-        return (
-          <g key={rowIndex}>
-            <path d={areaD} fill={`url(#multiLineArea-${gradientSeed}-${rowIndex})`} />
-            <path d={d} fill="none" stroke={colors[rowIndex]} strokeWidth="2" />
-          </g>
-        );
-      })}
-      {labels.map((label, i) => (
-        <text key={label} className="tick" x={x(i)} y={height - 5} textAnchor="middle">
-          {label}
-        </text>
-      ))}
-    </svg>
+    <div className="linechart rechartsChart" style={{ minHeight: height }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart data={data} margin={{ top: 8, right: 10, bottom: 2, left: -22 }}>
+          <defs>
+            {colors.map((color, index) => (
+              <linearGradient key={color + index} id={`multiLineArea-${gradientSeed}-${index}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={color} stopOpacity="0.28" />
+                <stop offset="58%" stopColor={color} stopOpacity="0.1" />
+                <stop offset="100%" stopColor={color} stopOpacity="0" />
+              </linearGradient>
+            ))}
+          </defs>
+          <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+          <XAxis dataKey="label" tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} interval={0} />
+          <YAxis domain={[0, maxY]} tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} width={34} />
+          <Tooltip cursor={{ stroke: "#8cbbe8", strokeDasharray: "4 4" }} />
+          {series.map((_, rowIndex) => (
+            <Area
+              key={rowIndex}
+              type="monotone"
+              dataKey={`series${rowIndex + 1}`}
+              name={`Series ${rowIndex + 1}`}
+              stroke={colors[rowIndex]}
+              strokeWidth={2.2}
+              fill={`url(#multiLineArea-${gradientSeed}-${rowIndex})`}
+              dot={{ r: 3, fill: colors[rowIndex], strokeWidth: 0 }}
+              activeDot={{ r: 5 }}
+            />
+          ))}
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
@@ -305,38 +340,117 @@ export function ExportBarValueChart({
   textColor?: string;
   max: number;
 }) {
-  const width = 280;
   const height = 140;
-  const p = 20;
-  const barW = (width - p * 2) / values.length - 6;
+  const data = values.map((value, index) => ({
+    label: labels[index],
+    value,
+  }));
+
   return (
-    <svg className="linechart" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
-      {[0, 1, 2, 3].map((i) => (
-        <line
-          key={i}
-          className="grid-line"
-          x1={p}
-          y1={p + (i * (height - p * 2)) / 3}
-          x2={width - p}
-          y2={p + (i * (height - p * 2)) / 3}
-        />
-      ))}
-      {values.map((v, i) => {
-        const bx = p + i * ((width - p * 2) / values.length) + 3;
-        const by = height - p - (v / max) * (height - p * 2);
-        return (
-          <g key={labels[i]}>
-            <rect x={bx} y={by} width={barW} height={height - p - by} fill={color} rx="2" />
-            <text x={bx + barW / 2} y={by - 3} textAnchor="middle" fill={textColor} fontSize="8" fontWeight="600">
-              {v}K
-            </text>
-            <text className="tick" x={bx + barW / 2} y={height - 5} textAnchor="middle">
-              {labels[i]}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    <div className="linechart rechartsChart" style={{ minHeight: height }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 18, right: 10, bottom: 2, left: -22 }}>
+          <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+          <XAxis dataKey="label" tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} interval={0} />
+          <YAxis domain={[0, max]} tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} width={34} />
+          <Tooltip cursor={{ fill: "rgba(191, 219, 254, 0.22)" }} formatter={(value) => [`${value}K`, "Value"]} />
+          <Bar dataKey="value" fill={color} radius={[3, 3, 0, 0]} name="Value">
+            {data.map((item) => (
+              <Cell key={item.label} fill={color} />
+            ))}
+            <LabelList dataKey="value" position="top" formatter={(value) => `${value ?? 0}K`} fill={textColor} fontSize={10} fontWeight={700} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+export function ExportGroupedBarChart({
+  data,
+  height = 190,
+  actualColor = "#12BE7C",
+  targetColor = "#A8C2D9",
+}: {
+  data: GroupedBarDatum[];
+  height?: number;
+  actualColor?: string;
+  targetColor?: string;
+}) {
+  return (
+    <div className="linechart rechartsChart" style={{ minHeight: height }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 18, right: 10, bottom: 0, left: -22 }}>
+          <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+          <XAxis dataKey="label" tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} interval={0} />
+          <YAxis domain={[0, 100]} tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} width={34} tickFormatter={(value) => `${value}%`} />
+          <Tooltip cursor={{ fill: "rgba(191, 219, 254, 0.22)" }} formatter={(value, name) => [`${value}%`, name === "actual" ? "Actual" : "Target"]} />
+          <Bar dataKey="actual" fill={actualColor} radius={[3, 3, 0, 0]} name="Actual">
+            <LabelList dataKey="actual" position="top" formatter={(value) => `${value ?? 0}%`} fill="#64748B" fontSize={10} fontWeight={700} />
+          </Bar>
+          <Bar dataKey="target" fill={targetColor} radius={[3, 3, 0, 0]} name="Target">
+            <LabelList dataKey="target" position="top" formatter={(value) => `${value ?? 0}%`} fill="#64748B" fontSize={10} fontWeight={700} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+export function ExportHorizontalBarChart({
+  data,
+  height = 190,
+  color = "#20AEE4",
+  max = 100,
+}: {
+  data: HorizontalBarDatum[];
+  height?: number;
+  color?: string;
+  max?: number;
+}) {
+  return (
+    <div className="linechart rechartsChart" style={{ minHeight: height }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} layout="vertical" margin={{ top: 6, right: 18, bottom: 8, left: 78 }}>
+          <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+          <XAxis type="number" domain={[0, max]} tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} tickFormatter={(value) => `${value}%`} />
+          <YAxis type="category" dataKey="label" tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} width={78} />
+          <Tooltip cursor={{ fill: "rgba(191, 219, 254, 0.2)" }} formatter={(value) => [`${value}%`, "Conversion"]} />
+          <Bar dataKey="value" fill={color} radius={[0, 4, 4, 0]} barSize={12} name="Conversion" />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+export function ExportStackedBarChart({
+  data,
+  height = 210,
+  max,
+}: {
+  data: StackedBarDatum[];
+  height?: number;
+  max?: number;
+}) {
+  const yMax = max ?? Math.max(...data.map((item) => item.stopper + item.dropper), 1);
+
+  return (
+    <div className="linechart rechartsChart" style={{ minHeight: height }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 12, right: 10, bottom: 0, left: -18 }}>
+          <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+          <XAxis dataKey="label" tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} interval={0} />
+          <YAxis domain={[0, yMax]} tick={{ fill: "#64748B", fontSize: 10 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} width={38} />
+          <Tooltip
+            cursor={{ fill: "rgba(191, 219, 254, 0.22)" }}
+            formatter={(value, name) => [value, name === "stopper" ? "Stopper" : "Dropper"]}
+            labelFormatter={(label, payload) => payload?.[0]?.payload?.tooltip ?? label}
+          />
+          <Bar dataKey="dropper" stackId="patients" fill="#A8C2D9" radius={[3, 3, 0, 0]} name="Dropper" />
+          <Bar dataKey="stopper" stackId="patients" fill="#2563EB" radius={[3, 3, 0, 0]} name="Stopper" />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
@@ -434,19 +548,19 @@ function renderDonutCallout({
   const centerY = cy ?? 0;
   const sx = centerX + (radius - 4) * Math.cos(-angle * RADIAN);
   const sy = centerY + (radius - 4) * Math.sin(-angle * RADIAN);
-  const mx = centerX + (radius + 12) * Math.cos(-angle * RADIAN);
-  const my = centerY + (radius + 12) * Math.sin(-angle * RADIAN);
-  const ex = mx + (Math.cos(-angle * RADIAN) >= 0 ? 28 : -28);
+  const mx = centerX + (radius + 8) * Math.cos(-angle * RADIAN);
+  const my = centerY + (radius + 8) * Math.sin(-angle * RADIAN);
+  const ex = mx + (Math.cos(-angle * RADIAN) >= 0 ? 18 : -18);
   const ey = my;
   const textAnchor = ex > centerX ? "start" : "end";
 
   return (
     <g>
-      <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke="#2f4357" strokeWidth={1.6} fill="none" />
-      <text x={ex + (textAnchor === "start" ? 5 : -5)} y={ey - 8} textAnchor={textAnchor} fontSize="13" fill="#5f778e">
+      <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke="#2f4357" strokeWidth={1.2} fill="none" />
+      <text x={ex + (textAnchor === "start" ? 3 : -3)} y={ey - 6} textAnchor={textAnchor} fontSize="10" fill="#5f778e">
         {name}
       </text>
-      <text x={ex + (textAnchor === "start" ? 5 : -5)} y={ey + 14} textAnchor={textAnchor} fontSize="17" fill="#2f4357" fontWeight="500">
+      <text x={ex + (textAnchor === "start" ? 3 : -3)} y={ey + 10} textAnchor={textAnchor} fontSize="12" fill="#2f4357" fontWeight="500">
         {value ?? `${Math.round((percent ?? 0) * 100)}%`}
       </text>
     </g>
@@ -466,16 +580,16 @@ export function ExportLabeledDonutChart({
 
   return (
     <div className="exportLabeledDonut" style={{ height }}>
-      <ResponsiveContainer width="100%" height={height}>
-        <PieChart margin={{ top: 18, right: 56, bottom: 18, left: 56 }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart margin={{ top: 8, right: 28, bottom: 8, left: 28 }}>
           <Pie
             data={data}
             dataKey="pct"
             nameKey="label"
             cx="50%"
-            cy="56%"
-            innerRadius="48%"
-            outerRadius="72%"
+            cy="53%"
+            innerRadius="42%"
+            outerRadius="60%"
             stroke="#ffffff"
             strokeWidth={3}
             labelLine={false}
@@ -495,7 +609,7 @@ export function ExportLabeledDonutChart({
               <Cell key={entry.label} fill={entry.color} />
             ))}
           </Pie>
-          <text x="50%" y="56%" textAnchor="middle" dominantBaseline="middle" fontSize="34" fontWeight="500" fill="#2c3f52">
+          <text x="50%" y="53%" textAnchor="middle" dominantBaseline="middle" fontSize="28" fontWeight="500" fill="#2c3f52">
             {computedCenterValue}
           </text>
         </PieChart>
@@ -776,15 +890,9 @@ export function ExportEntitiesSummary({
 }) {
   const chartTop = 16;
   const chartBottom = 24;
-  const labelY = chartHeight - 5;
   const availableHeight = chartHeight - chartTop - chartBottom;
-  const barMax = Math.max(...series.map((item) => item.bar), 1);
   const lineMax = Math.max(...series.map((item) => item.line), 1);
-  const points = series.map((item, index) => {
-    const x = 40 + (index / Math.max(series.length - 1, 1)) * 180;
-    const y = chartHeight - chartBottom - (item.line / lineMax) * availableHeight;
-    return [x, y] as const;
-  });
+  const barMax = Math.max(...series.map((item) => item.bar), 1);
 
   return (
     <>
@@ -793,31 +901,37 @@ export function ExportEntitiesSummary({
         <div><b style={{ color: "#1E3A5F", fontSize: 16 }}>{summary.enrolled}</b><br /><span style={{ color: "#64748B" }}>Total enrolled</span></div>
         <div><b style={{ color: "#22C55E", fontSize: 16 }}>{summary.revenue}</b><br /><span style={{ color: "#64748B" }}>Total Revenue</span></div>
       </div>
-      <svg viewBox={`0 0 280 ${chartHeight}`} style={{ width: "100%", height: chartHeight }} preserveAspectRatio="none">
-        {[0, 1, 2, 3].map((i) => (
-          <line key={i} className="grid-line" x1="20" y1={chartTop + (i * availableHeight) / 3} x2="260" y2={chartTop + (i * availableHeight) / 3} />
-        ))}
-        {series.map((item, index) => {
-          const x = 40 + (index / Math.max(series.length - 1, 1)) * 180;
-          const h = (item.bar / barMax) * availableHeight;
-          return (
-            <g key={item.name}>
-              <rect x={x - 10} y={chartHeight - chartBottom - h} width="20" height={h} fill="#BFDBFE" rx="2" />
-              <text x={x} y={chartHeight - chartBottom - h - 4} textAnchor="middle" fontSize="8" fill="#22C55E" fontWeight="600">{item.bar}K</text>
-              <text x={x} y={labelY} textAnchor="middle" fontSize="8" fill="#64748B">{item.name}</text>
-            </g>
-          );
-        })}
-        <path
-          d={points.map(([x, y], index) => `${index ? "L" : "M"} ${x} ${y}`).join(" ")}
-          fill="none"
-          stroke="#22C55E"
-          strokeWidth="2"
-        />
-        {points.map(([x, y], index) => (
-          <circle key={index} cx={x} cy={y} r="3" fill="#22C55E" />
-        ))}
-      </svg>
+      <div className="linechart rechartsChart" style={{ height: '300px', minHeight: chartHeight }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={series} margin={{ top: 8, right: 8, bottom: 0, left: -24 }}>
+            <CartesianGrid stroke="#c7e0f8" strokeOpacity={0.85} />
+            <XAxis dataKey="name" tick={{ fill: "#64748B", fontSize: 9 }} axisLine={{ stroke: "#7aa1c4" }} tickLine={false} interval={0} />
+            <YAxis
+              yAxisId="bar"
+              domain={[0, barMax]}
+              tick={{ fill: "#64748B", fontSize: 9 }}
+              axisLine={{ stroke: "#7aa1c4" }}
+              tickLine={false}
+              width={34}
+            />
+            <YAxis
+              yAxisId="line"
+              orientation="right"
+              domain={[0, lineMax]}
+              tick={{ fill: "#22C55E", fontSize: 9 }}
+              axisLine={{ stroke: "#22C55E" }}
+              tickLine={false}
+              width={34}
+            />
+            <Tooltip
+              cursor={{ fill: "rgba(191, 219, 254, 0.18)" }}
+              formatter={(value, name) => [`${value}K`, name === "bar" ? "Patients" : "Revenue"]}
+            />
+            <Bar yAxisId="bar" dataKey="bar" fill="#BFDBFE" radius={[3, 3, 0, 0]} name="Patients" />
+            <Line yAxisId="line" type="monotone" dataKey="line" stroke="#22C55E" strokeWidth={2.2} dot={{ r: 3, fill: "#22C55E", strokeWidth: 0 }} activeDot={{ r: 5 }} name="Revenue" />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
     </>
   );
 }

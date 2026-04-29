@@ -14,15 +14,15 @@ import {
 } from "../../components/export-visuals";
 
 const entityTabs = [
-  "SSMC",
-  "SEHA",
-  "SEHA Clinics",
-  "PureLab",
-  "Daman",
-  "Rafed",
-  "TMO",
-  "One Health",
-  "TLC",
+  "Entity 1",
+  "Entity 2",
+  "Entity 3",
+  "Entity 4",
+  "Entity 5",
+  "Entity 6",
+  "Entity 7",
+  "Entity 8",
+  "Entity 9",
 ];
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -84,11 +84,11 @@ const campaignData: Record<RegionKey, CampaignData> = {
     ],
     entitySummary: { entities: "5", enrolled: "3,872", revenue: "Ð 528K" },
     entitySeries: [
-      { name: "SSMC", bar: 52, line: 108 },
-      { name: "SKMC", bar: 71, line: 92 },
-      { name: "Tawam", bar: 56, line: 91 },
-      { name: "Al Ain", bar: 82, line: 142 },
-      { name: "Corniche", bar: 62, line: 94 },
+      { name: "Entity 1", bar: 52, line: 108 },
+      { name: "Entity 2", bar: 71, line: 92 },
+      { name: "Entity 3", bar: 56, line: 91 },
+      { name: "Entity 4", bar: 82, line: 142 },
+      { name: "Entity 5", bar: 62, line: 94 },
     ],
     conversionSegments: [
       { label: "Chronic care", value: 54, color: "#8f24ff", x: 69, y: 78, size: 180 },
@@ -141,11 +141,11 @@ const campaignData: Record<RegionKey, CampaignData> = {
     ],
     entitySummary: { entities: "5", enrolled: "2,516", revenue: "Ð 316K" },
     entitySeries: [
-      { name: "SSMC", bar: 48, line: 96 },
-      { name: "SKMC", bar: 63, line: 87 },
-      { name: "Mafraq", bar: 46, line: 84 },
-      { name: "Corniche", bar: 75, line: 132 },
-      { name: "Cleveland", bar: 59, line: 93 },
+      { name: "Entity 1", bar: 48, line: 96 },
+      { name: "Entity 2", bar: 63, line: 87 },
+      { name: "Entity 3", bar: 46, line: 84 },
+      { name: "Entity 4", bar: 75, line: 132 },
+      { name: "Entity 5", bar: 59, line: 93 },
     ],
     conversionSegments: [
       { label: "Chronic care", value: 57, color: "#8f24ff", x: 70, y: 78, size: 182 },
@@ -171,7 +171,7 @@ const campaignData: Record<RegionKey, CampaignData> = {
     targetLine: 74,
   },
   "al-ain": {
-    campaignName: "Al Ain Community Coaching",
+    campaignName: "Entity 7 Community Coaching",
     metrics: [
       { title: "Total Eligible Patients", value: "1,140", icon: "/overview-candidate.png" },
       { title: "Patients Contacted", value: "412", icon: "/overview-announcement.png" },
@@ -198,10 +198,10 @@ const campaignData: Record<RegionKey, CampaignData> = {
     ],
     entitySummary: { entities: "4", enrolled: "812", revenue: "Ð 121K" },
     entitySeries: [
-      { name: "Tawam", bar: 27, line: 43 },
-      { name: "Al Ain", bar: 39, line: 58 },
-      { name: "Salma", bar: 24, line: 38 },
-      { name: "Al Wagan", bar: 18, line: 25 },
+      { name: "Entity 6", bar: 27, line: 43 },
+      { name: "Entity 7", bar: 39, line: 58 },
+      { name: "Entity 8", bar: 24, line: 38 },
+      { name: "Entity 9", bar: 18, line: 25 },
     ],
     conversionSegments: [
       { label: "Chronic care", value: 42, color: "#8f24ff", x: 69, y: 78, size: 154 },
@@ -635,7 +635,7 @@ export default function CampaignDetailsPage() {
         { label: "Campaign Details" },
       ]}
       entityTabs={entityTabs}
-      activeEntityTab="SSMC"
+      activeEntityTab="Entity 1"
       activeNav="campaignDetails"
       headerTabsClassName="overviewTabs"
       bodyClassName="campaignDetailsBody"
@@ -936,11 +936,11 @@ export default function CampaignDetailsPage() {
                 <article className="campaignInfoListCard">
                   <strong>Running Locations</strong>
                   <ul>
-                    <li>SSMC</li>
-                    <li>Mafraq Hospital</li>
-                    <li>Tawam Hospital</li>
-                    <li>Al Ain Hospital</li>
-                    <li>Corniche Hospital</li>
+                    <li>Entity 1</li>
+                    <li>Entity 2</li>
+                    <li>Entity 3</li>
+                    <li>Entity 4</li>
+                    <li>Entity 5</li>
                   </ul>
                 </article>
                 <article className="campaignInfoListCard">
@@ -961,7 +961,7 @@ export default function CampaignDetailsPage() {
                 <span />
               </div>
               <p className="campaignInfoDescription">
-                A structured 90-day outreach program targeting patients at elevated risk of Type 2 diabetes across five SEHA
+                A structured 90-day outreach program targeting patients at elevated risk of Type 2 diabetes across five entities
                 facilities in Abu Dhabi. The campaign focuses on early screening, lifestyle intervention referrals, and medication
                 adherence tracking. Patients are contacted via multi-channel outreach and routed into the Build segment for
                 long-term health management. Success is measured by screening completion rates, referral uptake, and revenue

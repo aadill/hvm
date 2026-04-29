@@ -4,21 +4,21 @@ import Link from "next/link";
 import { useState } from "react";
 import { DEFAULT_DATE_RANGE, getMonthRatio, scaleDisplayValue, sliceMonths } from "./date-filter-utils";
 import { DashboardShell } from "./dashboard-shell";
-import { ExportLabeledDonutChart, ExportLineChart, ExportMultiLineChart, ExportSankeyChart } from "./export-visuals";
+import { ExportHorizontalBarChart, ExportLabeledDonutChart, ExportLineChart, ExportMultiLineChart, ExportSankeyChart } from "./export-visuals";
 
 type StageKey = "acquire" | "build" | "contain";
 type RegionKey = "all" | "abu-dhabi" | "al-ain" | "al-dhafra";
 
 const entityTabs = [
-  "SSMC",
-  "SEHA",
-  "SEHA Clinics",
-  "PureLab",
-  "Daman",
-  "Rafed",
-  "TMO",
-  "One Health",
-  "TLC",
+  "Entity 1",
+  "Entity 2",
+  "Entity 3",
+  "Entity 4",
+  "Entity 5",
+  "Entity 6",
+  "Entity 7",
+  "Entity 8",
+  "Entity 9",
 ];
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -88,7 +88,7 @@ const lifestageData: Record<RegionKey, Record<StageKey, StageRegionData>> = {
       ],
       nextConditions: [
         { title: "Re-engage via SMS", priority: "HIGH", text: "432 patients overdue for HbA1c check", pills: ["Diabetes", "Abu Dhabi"], condition: "Diabetes", region: "abu-dhabi" },
-        { title: "GP Referral Push", priority: "MEDIUM", text: "280 undiagnosed identified this week", pills: ["Hypertension", "Al Ain"], condition: "Hypertension", region: "al-ain" },
+        { title: "GP Referral Push", priority: "MEDIUM", text: "280 undiagnosed identified this week", pills: ["Hypertension", "Entity 7"], condition: "Hypertension", region: "al-ain" },
         { title: "Re-engage via SMS", priority: "LOW", text: "432 patients overdue for HbA1c check", pills: ["Diabetes", "Zayed City"], condition: "Diabetes", region: "al-dhafra" },
       ],
       interventions: [
@@ -98,12 +98,12 @@ const lifestageData: Record<RegionKey, Record<StageKey, StageRegionData>> = {
         { badge: "PLANNED", title: "Wellness Starter Pack", text: "AED 98 avg rev · 1.9k eligible", pills: ["ROI 18%", "Planned"], condition: "Obesity", campaignType: "Follow-up" },
       ],
       bubblePoints: [
-        { x: 55, y: 110, size: 18, label: "Mafraq · SR 55% · Rev 110K", region: "abu-dhabi" },
-        { x: 62, y: 220, size: 28, label: "Tawam · SR 62% · Rev 220K", region: "al-ain" },
-        { x: 69, y: 345, size: 46, label: "Corniche · SR 69% · Rev 345K", region: "abu-dhabi" },
-        { x: 75, y: 420, size: 52, label: "SSMC · SR 75% · Rev 420K", region: "abu-dhabi" },
-        { x: 84, y: 305, size: 50, label: "SKMC · SR 84% · Rev 305K", region: "abu-dhabi" },
-        { x: 85, y: 425, size: 64, label: "Cleveland · SR 85% · Rev 425K", region: "abu-dhabi" },
+        { x: 55, y: 110, size: 18, label: "Entity 1 · SR 55% · Rev 110K", region: "abu-dhabi" },
+        { x: 62, y: 220, size: 28, label: "Entity 2 · SR 62% · Rev 220K", region: "al-ain" },
+        { x: 69, y: 345, size: 46, label: "Entity 3 · SR 69% · Rev 345K", region: "abu-dhabi" },
+        { x: 75, y: 420, size: 52, label: "Entity 4 · SR 75% · Rev 420K", region: "abu-dhabi" },
+        { x: 84, y: 305, size: 50, label: "Entity 5 · SR 84% · Rev 305K", region: "abu-dhabi" },
+        { x: 85, y: 425, size: 64, label: "Entity 6 · SR 85% · Rev 425K", region: "abu-dhabi" },
       ],
       campaigns: [
         { campaign: "Diabetes", stage: "Pre-diabetic", eligible: "15,231", seenRate: "57.5%", avgRevenue: "5.5K", incrementalRevenue: "15.2K", condition: "Diabetes", campaignType: "Outreach" },
@@ -134,8 +134,8 @@ const lifestageData: Record<RegionKey, Record<StageKey, StageRegionData>> = {
       ],
       nextConditions: [
         { title: "Lifestyle Recall", priority: "HIGH", text: "301 active care plans require coaching", pills: ["Obesity", "Abu Dhabi"], condition: "Obesity", region: "abu-dhabi" },
-        { title: "Medication Follow-ups", priority: "MEDIUM", text: "174 patients missed second follow-up", pills: ["Hypertension", "Al Ain"], condition: "Hypertension", region: "al-ain" },
-        { title: "Medication Follow-up", priority: "MEDIUM", text: "174 patients missed second follow-up", pills: ["Hypertension", "Al Ain"], condition: "Hypertension", region: "al-ain" },
+        { title: "Medication Follow-ups", priority: "MEDIUM", text: "174 patients missed second follow-up", pills: ["Hypertension", "Entity 7"], condition: "Hypertension", region: "al-ain" },
+        { title: "Medication Follow-up", priority: "MEDIUM", text: "174 patients missed second follow-up", pills: ["Hypertension", "Entity 7"], condition: "Hypertension", region: "al-ain" },
       ],
       interventions: [
         { badge: "RECOMMENDED", title: "Cardio Coaching Serieses", text: "AED 119 avg rev · 1.3k eligible", pills: ["ROI 24%", "Active"], condition: "Cardiac", campaignType: "Follow-up" },
@@ -145,9 +145,9 @@ const lifestageData: Record<RegionKey, Record<StageKey, StageRegionData>> = {
         { badge: "HIGHEST ROI", title: "Cardio Coaching Series", text: "AED 119 avg rev · 1.3k eligible", pills: ["ROI 24%", "Active"], condition: "Cardiac", campaignType: "Follow-up" },
       ],
       bubblePoints: [
-        { x: 58, y: 145, size: 20, label: "Mafraq · SR 58% · Rev 145K", region: "abu-dhabi" },
-        { x: 67, y: 255, size: 34, label: "Corniche · SR 67% · Rev 255K", region: "abu-dhabi" },
-        { x: 76, y: 365, size: 48, label: "SSMC · SR 76% · Rev 365K", region: "abu-dhabi" },
+        { x: 58, y: 145, size: 20, label: "Entity 1 · SR 58% · Rev 145K", region: "abu-dhabi" },
+        { x: 67, y: 255, size: 34, label: "Entity 2 · SR 67% · Rev 255K", region: "abu-dhabi" },
+        { x: 76, y: 365, size: 48, label: "Entity 3 · SR 76% · Rev 365K", region: "abu-dhabi" },
       ],
       campaigns: [
         { campaign: "Nutrition", stage: "Lifestyle", eligible: "6,214", seenRate: "61.5%", avgRevenue: "4.2K", incrementalRevenue: "8.6K", condition: "Obesity", campaignType: "Follow-up" },
@@ -185,8 +185,8 @@ const lifestageData: Record<RegionKey, Record<StageKey, StageRegionData>> = {
         { badge: "HIGHEST ROI", title: "Readmit Prevention", text: "AED 88 avg rev · 980 eligible", pills: ["ROI 21%", "Active"], condition: "Cardiac", campaignType: "Retention" },
       ],
       bubblePoints: [
-        { x: 61, y: 210, size: 30, label: "Tawam · SR 61% · Rev 210K", region: "al-ain" },
-        { x: 73, y: 280, size: 44, label: "SSMC · SR 73% · Rev 280K", region: "abu-dhabi" },
+        { x: 61, y: 210, size: 30, label: "Entity 1 · SR 61% · Rev 210K", region: "al-ain" },
+        { x: 73, y: 280, size: 44, label: "Entity 2 · SR 73% · Rev 280K", region: "abu-dhabi" },
       ],
       campaigns: [
         { campaign: "Readmit", stage: "Re-engagement", eligible: "2,188", seenRate: "52.8%", avgRevenue: "2.9K", incrementalRevenue: "4.1K", condition: "Cardiac", campaignType: "Retention" },
@@ -298,8 +298,12 @@ export function LifestageDashboard({ stage }: { stage: StageKey }) {
       pageClassName="overviewPage lifestagePage"
       title={meta.title}
       breadcrumbCurrent={meta.title}
+      breadcrumbTrail={[
+        { label: "Overview", href: "/overview" },
+        { label: meta.title },
+      ]}
       entityTabs={entityTabs}
-      activeEntityTab="SSMC"
+      activeEntityTab="Entity 1"
       activeNav="lifestage"
       activeConditionStage={stage}
       headerTabsClassName="overviewTabs"
@@ -452,15 +456,14 @@ export function LifestageDashboard({ stage }: { stage: StageKey }) {
 
             <section className="glassCard conversionPanel">
               <h2>Conversion Rate by Campaign</h2>
-              <div className="conversionBars">
-                {filteredConversions.map((item) => (
-                  <div key={item.label} className="conversionRow">
-                    <span>{item.label}</span>
-                    <div className="conversionTrack" title={`${item.label}: ${item.value}% conversion`}>
-                      <div className="conversionFill" style={{ width: `${item.value}%` }} />
-                    </div>
-                  </div>
-                ))}
+              <div className="conversionBars rechartsHorizontalBars">
+                <ExportHorizontalBarChart
+                  data={filteredConversions.map((item) => ({
+                    label: item.label,
+                    value: item.value,
+                  }))}
+                  height={235}
+                />
               </div>
             </section>
           </div>

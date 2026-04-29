@@ -3,19 +3,19 @@
 import { useState } from "react";
 import { DEFAULT_DATE_RANGE, getMonthRatio, scaleDisplayValue, sliceMonths } from "../../components/date-filter-utils";
 import { DashboardShell } from "../../components/dashboard-shell";
-import { ExportFunnelChart, ExportMultiLineChart } from "../../components/export-visuals";
+import { ExportFunnelChart, ExportGroupedBarChart, ExportMultiLineChart } from "../../components/export-visuals";
 import { OverviewTree } from "../../components/overview-tree";
 
 const entityTabs = [
-  "SSMC",
-  "SEHA",
-  "SEHA Clinics",
-  "PureLab",
-  "Daman",
-  "Rafed",
-  "TMO",
-  "One Health",
-  "TLC",
+  "Entity 1",
+  "Entity 2",
+  "Entity 3",
+  "Entity 4",
+  "Entity 5",
+  "Entity 6",
+  "Entity 7",
+  "Entity 8",
+  "Entity 9",
 ];
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -83,14 +83,14 @@ const overviewRegionData: Record<RegionKey, RegionOverviewData> = {
       { label: "Attended", count: "8,850", leftNote: "48.0%", rightNote: "", revenue: "194.7M", width: 48, status: "Paused" },
     ],
     providers: [
-      { name: "SKMC", acquire: 20, build: 10, contain: 19, total: 49 },
-      { name: "SSMC", acquire: 12, build: 25, contain: 9, total: 46 },
-      { name: "Cleveland", acquire: 15, build: 15, contain: 14, total: 44 },
-      { name: "Corniche", acquire: 14, build: 19, contain: 9, total: 42 },
-      { name: "Al Ain Hos.", acquire: 8, build: 18, contain: 12, total: 38 },
-      { name: "Mafraq", acquire: 6, build: 23, contain: 6, total: 35 },
-      { name: "Salma", acquire: 11, build: 14, contain: 8, total: 33 },
-      { name: "Tawam", acquire: 5, build: 15, contain: 9, total: 29 },
+      { name: "Entity 1", acquire: 20, build: 10, contain: 19, total: 49 },
+      { name: "Entity 2", acquire: 12, build: 25, contain: 9, total: 46 },
+      { name: "Entity 3", acquire: 15, build: 15, contain: 14, total: 44 },
+      { name: "Entity 4", acquire: 14, build: 19, contain: 9, total: 42 },
+      { name: "Entity 5", acquire: 8, build: 18, contain: 12, total: 38 },
+      { name: "Entity 6", acquire: 6, build: 23, contain: 6, total: 35 },
+      { name: "Entity 7", acquire: 11, build: 14, contain: 8, total: 33 },
+      { name: "Entity 8", acquire: 5, build: 15, contain: 9, total: 29 },
     ],
     seenRate: [
       { campaign: "Campaign 1", actual: 88, target: 80, condition: "Diabetes" },
@@ -129,11 +129,11 @@ const overviewRegionData: Record<RegionKey, RegionOverviewData> = {
       { label: "Attended", count: "5,244", leftNote: "48.2%", rightNote: "", revenue: "101.2M", width: 48.2, status: "Paused" },
     ],
     providers: [
-      { name: "SSMC", acquire: 10, build: 18, contain: 8, total: 36 },
-      { name: "SKMC", acquire: 14, build: 9, contain: 10, total: 33 },
-      { name: "Cleveland", acquire: 13, build: 12, contain: 7, total: 32 },
-      { name: "Corniche", acquire: 11, build: 15, contain: 5, total: 31 },
-      { name: "Mafraq", acquire: 5, build: 16, contain: 4, total: 25 },
+      { name: "Entity 1", acquire: 10, build: 18, contain: 8, total: 36 },
+      { name: "Entity 2", acquire: 14, build: 9, contain: 10, total: 33 },
+      { name: "Entity 3", acquire: 13, build: 12, contain: 7, total: 32 },
+      { name: "Entity 4", acquire: 11, build: 15, contain: 5, total: 31 },
+      { name: "Entity 5", acquire: 5, build: 16, contain: 4, total: 25 },
     ],
     seenRate: [
       { campaign: "Campaign 1", actual: 91, target: 82, condition: "Diabetes" },
@@ -170,10 +170,10 @@ const overviewRegionData: Record<RegionKey, RegionOverviewData> = {
       { label: "Attended", count: "2,109", leftNote: "42.8%", rightNote: "", revenue: "35.1M", width: 42.8, status: "Paused" },
     ],
     providers: [
-      { name: "Tawam", acquire: 10, build: 15, contain: 8, total: 33 },
-      { name: "Al Ain Hos.", acquire: 9, build: 13, contain: 6, total: 28 },
-      { name: "Salma", acquire: 7, build: 10, contain: 5, total: 22 },
-      { name: "Al Wagan Hos.", acquire: 5, build: 8, contain: 4, total: 17 },
+      { name: "Entity 6", acquire: 10, build: 15, contain: 8, total: 33 },
+      { name: "Entity 7", acquire: 9, build: 13, contain: 6, total: 28 },
+      { name: "Entity 8", acquire: 7, build: 10, contain: 5, total: 22 },
+      { name: "Entity 9", acquire: 5, build: 8, contain: 4, total: 17 },
     ],
     seenRate: [
       { campaign: "Campaign 1", actual: 78, target: 73, condition: "Diabetes" },
@@ -283,7 +283,7 @@ export default function OverviewPage() {
       title="Overview"
       breadcrumbCurrent="Overview"
       entityTabs={entityTabs}
-      activeEntityTab="SSMC"
+      activeEntityTab="Entity 1"
       activeNav="overview"
       headerTabsClassName="overviewTabs"
       bodyClassName="overviewBody"
@@ -455,20 +455,15 @@ export default function OverviewPage() {
             <span className="legend actual">Actual</span>
             <span className="legend target">Target</span>
           </div>
-          <div className="barChart">
-            {filteredSeenRate.map((item, index) => (
-              <div key={item.campaign} className="barGroup">
-                <div className="bars">
-                  <div className="bar actual" style={{ height: `${item.actual}%` }} title={`${item.campaign} actual seen rate: ${item.actual}%`}>
-                    <span>{item.actual}%</span>
-                  </div>
-                  <div className="bar target" style={{ height: `${item.target}%` }} title={`${item.campaign} target seen rate: ${item.target}%`}>
-                    <span>{item.target}%</span>
-                  </div>
-                </div>
-                <p>{item.campaign}</p>
-              </div>
-            ))}
+          <div className="barChart rechartsBarChart">
+            <ExportGroupedBarChart
+              data={filteredSeenRate.map((item) => ({
+                label: item.campaign,
+                actual: item.actual,
+                target: item.target,
+              }))}
+              height={220}
+            />
           </div>
         </section>
 

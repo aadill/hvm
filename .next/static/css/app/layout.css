@@ -576,6 +576,309 @@ a {
   margin: 0;
 }
 
+.uploadPage .introHeaderActions {
+  min-width: 160px;
+  justify-content: flex-end;
+}
+
+.uploadContent {
+  min-height: calc(100vh - 76px);
+  padding: 72px 7vw 52px;
+  display: grid;
+  place-items: center;
+}
+
+.uploadPanel {
+  width: min(100%, 1720px);
+  min-height: min(78vh, 910px);
+  border: 1px solid #95cffb;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(122, 159, 199, 0.13);
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 48px 52px;
+}
+
+.uploadInner {
+  width: min(100%, 980px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.uploadInner h2 {
+  margin: 0 0 32px;
+  color: #474747;
+  font-size: clamp(2rem, 2.15vw, 2.55rem);
+  font-weight: 400;
+}
+
+.uploadDropzone {
+  position: relative;
+  width: min(100%, 820px);
+  min-height: 470px;
+  border: 2px dashed rgba(78, 78, 78, 0.38);
+  border-radius: 12px;
+  background: rgba(248, 252, 255, 0.28);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 54px 28px;
+}
+
+.uploadDropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploadDropText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 36px;
+  color: #4e4e4e;
+  font-size: clamp(1.65rem, 1.75vw, 2.05rem);
+  line-height: 1.14;
+  font-weight: 400;
+}
+
+.uploadDropText small {
+  color: inherit;
+  font: inherit;
+}
+
+.uploadBrowseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 278px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2468ec 0%, #1451cf 100%);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 10px 18px rgba(22, 86, 211, 0.2);
+}
+
+.uploadHelp {
+  color: #525252;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.uploadIntroCopy {
+  width: min(100%, 980px);
+  margin-top: 48px;
+}
+
+.uploadIntroCopy h3 {
+  margin: 0 0 22px;
+  color: #2f3e4c;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.uploadIntroCopy p {
+  margin: 0 auto;
+  max-width: 980px;
+  color: #31485a;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.uploadProgressView {
+  width: min(100%, 1120px);
+  min-height: 650px;
+  display: grid;
+  place-items: end center;
+  padding: 0 0 74px;
+}
+
+.uploadProgressCenter {
+  width: min(100%, 1020px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.uploadAnimationTitle {
+  margin: 0 0 22px;
+  color: #243544;
+  font-size: clamp(1.55rem, 1.9vw, 2.2rem);
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.uploadStepAnimation {
+  width: clamp(190px, 16vw, 260px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.56);
+  /* box-shadow: 0 18px 42px rgba(87, 131, 175, 0.12); */
+  overflow: hidden;
+}
+
+.uploadStepAnimation img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.uploadProgressTrack {
+  width: min(100%, 980px);
+  height: 12px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(185, 217, 246, 0.74);
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(93, 141, 187, 0.16);
+}
+
+.uploadProgressTrack span {
+  display: block;
+  height: 100%;
+  min-width: 8px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #06949a 0%, #1de2d4 100%);
+  box-shadow: 0 0 18px rgba(20, 218, 210, 0.48);
+  transition: width 120ms linear;
+  position: relative;
+  overflow: hidden;
+}
+
+.uploadProgressTrack span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.58) 48%, transparent 100%);
+  transform: translateX(-120%);
+  animation: uploadProgressShine 1.2s ease-in-out infinite;
+}
+
+.uploadProgressMeta {
+  margin-top: 58px;
+  max-width: 940px;
+}
+
+.uploadProgressMeta h2 {
+  margin: 0 0 24px;
+  color: #2f3e4c;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.uploadProgressMeta p {
+  margin: 0 auto;
+  max-width: 940px;
+  color: #31485a;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.uploadProgressMeta strong {
+  display: inline-block;
+  margin-top: 16px;
+  color: #1862d6;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.uploadStepList {
+  width: min(100%, 900px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 12px;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.uploadStepList span {
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(158, 198, 235, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  color: #66809a;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.uploadStepList span.active {
+  border-color: rgba(26, 112, 224, 0.42);
+  background: rgba(222, 241, 255, 0.82);
+  color: #135ecf;
+}
+
+.uploadStepList span.complete {
+  border-color: rgba(20, 193, 171, 0.42);
+  background: rgba(221, 251, 248, 0.82);
+  color: #07877d;
+}
+
+.uploadCompleteActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.uploadDownloadButton,
+.uploadDashboardButton {
+  margin-bottom: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.uploadDownloadButton {
+  min-width: 300px;
+  height: 52px;
+  background: radial-gradient(50.77% 100% at 49.23% 100%, #004598 0%, #0f5de3 82.08%);
+  box-shadow: 0 14px 24px rgba(15, 93, 227, 0.24);
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.uploadDashboardButton {
+  min-width: 300px;
+  height: 52px;
+  background: radial-gradient(50.77% 100% at 49.23% 100%, #0b71a1 0%, #00a1ec 82.08%);
+  box-shadow: 0 14px 24px rgba(0, 145, 219, 0.24);
+  font-size: 1.18rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@keyframes uploadProgressShine {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 @media (max-width: 1800px) and (min-width: 1181px), (min-width: 1181px) and (max-height: 980px) {
   .introHeader {
     gap: 18px;
@@ -707,6 +1010,107 @@ a {
   .definitionCard strong {
     font-size: 0.88rem;
   }
+
+  .uploadContent {
+    min-height: calc(100vh - 70px);
+    padding: 48px 6.6vw 34px;
+  }
+
+  .uploadPanel {
+    min-height: min(78vh, 760px);
+    padding: 36px 42px;
+    border-radius: 10px;
+  }
+
+  .uploadInner {
+    width: min(100%, 820px);
+  }
+
+  .uploadInner h2 {
+    margin-bottom: 26px;
+    font-size: 2rem;
+  }
+
+  .uploadDropzone {
+    width: min(100%, 760px);
+    min-height: 390px;
+    padding: 42px 24px;
+  }
+
+  .uploadDropText {
+    margin-bottom: 30px;
+    font-size: 1.55rem;
+  }
+
+  .uploadBrowseButton {
+    min-width: 248px;
+    height: 46px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+
+  .uploadHelp {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .uploadIntroCopy {
+    margin-top: 36px;
+  }
+
+  .uploadIntroCopy h3 {
+    margin-bottom: 16px;
+    font-size: 1.35rem;
+  }
+
+  .uploadIntroCopy p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .uploadProgressView {
+    min-height: 540px;
+    padding-bottom: 48px;
+  }
+
+  .uploadProgressTrack {
+    width: min(100%, 900px);
+    height: 10px;
+  }
+
+  .uploadStepAnimation {
+    width: clamp(150px, 14vw, 210px);
+    margin-bottom: 24px;
+  }
+
+  .uploadProgressMeta {
+    margin-top: 34px;
+  }
+
+  .uploadProgressMeta h2 {
+    margin-bottom: 18px;
+    font-size: 1.45rem;
+  }
+
+  .uploadProgressMeta p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .uploadStepList {
+    margin-top: 28px;
+    gap: 10px;
+  }
+
+  .uploadStepList span {
+    min-height: 34px;
+    font-size: 0.76rem;
+  }
+
+  .uploadCompleteActions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 }
 
 /* .overviewPage {
@@ -797,6 +1201,10 @@ a {
   padding-bottom: 18px;
 }
 
+.sideNavAccount {
+  margin-top: auto;
+}
+
 .navSectionLabel {
   padding: 10px 14px;
   background: #eef4fb;
@@ -818,19 +1226,33 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+  border: 0;
   min-height: 48px;
   padding: 0 14px;
   border-radius: 4px;
+  background: transparent;
   color: #2466e7;
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 500;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .sideNavItem.active,
 .sideNavItem:hover {
   background: #c9e5fb;
   color: #31485c;
+}
+
+.sideNavLogout {
+  color: #e24c5c;
+}
+
+.sideNavLogout:hover {
+  background: #ffe6ea;
+  color: #b82335;
 }
 
 .sideNavIcon {
@@ -1577,6 +1999,35 @@ a {
   border-top: 1px solid rgba(181, 211, 243, 0.55);
 }
 
+.rechartsBarChart,
+.rechartsHorizontalBars,
+.rechartsStackedChart {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rechartsBarChart {
+  padding: 6px 0 0;
+}
+
+.rechartsHorizontalBars {
+  height: calc(100% - 28px);
+}
+
+.rechartsStackedChart {
+  padding: 0;
+}
+
+.rechartsBarChart .rechartsChart,
+.rechartsHorizontalBars .rechartsChart,
+.rechartsStackedChart .rechartsChart {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
 .barGroup {
   width: 18%;
   height: 100%;
@@ -1634,6 +2085,16 @@ a {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.linechart .grid-line {
+  stroke: rgba(190, 217, 245, 0.9);
+  stroke-width: 1;
+}
+
+.linechart .axis-line {
+  stroke: rgba(84, 122, 157, 0.72);
+  stroke-width: 1.4;
 }
 
 .lineGrid {
@@ -2749,6 +3210,21 @@ a {
   grid-gap: 10px;
   gap: 10px;
   padding: 22px 6px 30px;
+}
+
+.subConditionStackedChart.rechartsStackedChart {
+  display: block;
+  width: 100%;
+  height: calc(100% - 6px);
+  min-height: 0;
+  padding: 0;
+}
+
+.subConditionStackedChart.rechartsStackedChart .linechart,
+.subConditionStackedChart.rechartsStackedChart .recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
 }
 
 .subConditionChartGrid {
@@ -6784,6 +7260,363 @@ text.tick{
   font-size: 10px !important;
 }
 .recharts-responsive-container{
-  width: 90% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Unified dashboard fitting layer.
+   Large dashboards keep their designed proportions and are scaled by DashboardShell
+   so rails, filters, cards, and charts stay in their original positions. */
+@media (min-width: 900px) {
+  .dashboardFitPage {
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden !important;
+  }
+
+  .dashboardFitPage .overviewCanvas {
+    width: var(--dashboard-fit-width);
+    height: var(--dashboard-fit-height);
+    min-height: var(--dashboard-fit-height);
+    transform: scale(var(--dashboard-fit-scale));
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  .dashboardFitPage .overviewCanvas.isBlurred {
+    transform: scale(var(--dashboard-fit-scale));
+  }
+
+  .dashboardFitPage .overviewHeader {
+    height: 76px;
+    min-height: 76px;
+  }
+
+  .dashboardFitPage .overviewBody,
+  .dashboardFitPage .calendarBody,
+  .dashboardFitPage .lifestageBody,
+  .dashboardFitPage .campaignDetailsBody,
+  .dashboardFitPage .subConditionBody {
+    height: calc(var(--dashboard-fit-height) - 76px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .dashboardFitPage .overviewBody {
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 0.98fr) !important;
+  }
+
+  .dashboardFitPage .calendarBody {
+    grid-template-rows: auto auto minmax(0, 1fr) !important;
+  }
+
+  .dashboardFitPage .lifestageBody {
+    grid-template-rows: auto minmax(0, 1fr) !important;
+  }
+
+  .dashboardFitPage .campaignDetailsBody,
+  .dashboardFitPage .campaignDetailsExportFrame {
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+
+  .dashboardFitPage .subConditionBody {
+    grid-template-rows: auto auto minmax(0, 1.02fr) minmax(0, 0.94fr) !important;
+  }
+
+  .dashboardFitPage .filterRow,
+  .dashboardFitPage .calendarFilterRow,
+  .dashboardFitPage .calendarFilters,
+  .dashboardFitPage .lifestageFilterRow,
+  .dashboardFitPage .lifestageFilters,
+  .dashboardFitPage .subConditionFilterRow,
+  .dashboardFitPage .campaignDetailsFilterRow {
+    flex-wrap: nowrap !important;
+    min-width: 0;
+  }
+
+  .dashboardFitPage .overviewMetricGrid,
+  .dashboardFitPage .lifestageMetricGrid,
+  .dashboardFitPage .subConditionMetricGrid,
+  .dashboardFitPage .campaignDetailsMetricGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+
+  .dashboardFitPage .calendarMetricGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .dashboardFitPage .overviewMainGrid {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr) minmax(0, 0.76fr) !important;
+  }
+
+  .dashboardFitPage .overviewBottomGrid {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 0.86fr) minmax(0, 1.24fr) !important;
+  }
+
+  .dashboardFitPage .lifestageMainGrid {
+    grid-template-columns: minmax(0, 1fr) 250px !important;
+  }
+
+  .dashboardFitPage .lifestageContentColumn {
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+
+  .dashboardFitPage .lifestageTopGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .dashboardFitPage .lifestageBottomGrid {
+    grid-template-columns: 0.85fr 1.1fr 1.55fr !important;
+  }
+
+  .dashboardFitPage .lifestageAside {
+    grid-column: auto !important;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dashboardFitPage .subConditionTopGrid {
+    grid-template-columns: 1.18fr 1.02fr 0.94fr !important;
+  }
+
+  .dashboardFitPage .subConditionBottomGrid {
+    grid-template-columns: 0.88fr 0.76fr 0.9fr 1.12fr !important;
+  }
+
+  .dashboardFitPage .campaignDetailsTopGrid,
+  .dashboardFitPage .campaignDetailsBottomGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .dashboardFitPage .glassCard,
+  .dashboardFitPage .metricCard,
+  .dashboardFitPage .overviewPanel {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dashboardFitPage .metricContent,
+  .dashboardFitPage .summaryTable,
+  .dashboardFitPage .lineChart,
+  .dashboardFitPage .campaignDetailsLineChart,
+  .dashboardFitPage .campaignCostChart,
+  .dashboardFitPage .campaignRevenueBars,
+  .dashboardFitPage .campaignConversionCanvas,
+  .dashboardFitPage .subConditionBubbleCanvas,
+  .dashboardFitPage .exportBubbleChart,
+  .dashboardFitPage .exportLabeledDonut,
+  .dashboardFitPage .exportSankeyWrap,
+  .dashboardFitPage .eligibleChart,
+  .dashboardFitPage .bubbleChart {
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  .dashboardFitPage svg,
+  .dashboardFitPage canvas {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .dashboardFitPage .timelineTable {
+    overflow: hidden !important;
+  }
+
+  .dashboardFitPage .timelineHead,
+  .dashboardFitPage .timelineSection {
+    min-width: 0 !important;
+  }
+
+  .dashboardFitPage .timelineRow {
+    grid-template-columns: minmax(300px, 460px) minmax(0, 1fr);
+  }
+
+  .dashboardFitPage .campaignHeatmap {
+    height: calc(100% - 38px);
+    overflow: hidden;
+  }
+}
+
+/* Keep the overview decomposition tree inside its card at every dashboard scale. */
+.overviewPage .lifecyclePanel {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.overviewPage .overviewTree {
+  --overview-tree-stage-col: clamp(48px, 4.6vw, 74px);
+  --overview-tree-root-col: clamp(82px, 7.8vw, 132px);
+  --overview-tree-status-col: clamp(60px, 6.2vw, 92px);
+  --overview-tree-gap: clamp(6px, 1vw, 18px);
+  --overview-tree-row-h: clamp(46px, 6.4vh, 72px);
+  flex: 1 1;
+  min-height: 0 !important;
+  height: 100%;
+  padding: clamp(8px, 1.05vw, 16px) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.overviewPage .overviewTreeHeaders {
+  width: auto !important;
+  margin-left: calc(var(--overview-tree-stage-col) + var(--overview-tree-root-col) + (var(--overview-tree-gap) * 2)) !important;
+  margin-bottom: clamp(6px, 0.8vh, 12px) !important;
+  padding-right: 0 !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) var(--overview-tree-status-col) !important;
+  gap: var(--overview-tree-gap) !important;
+}
+
+.overviewPage .overviewTreeHeaders span {
+  font-size: clamp(0.56rem, 0.7vw, 0.82rem) !important;
+}
+
+.overviewPage .overviewTreeBody {
+  flex: 1 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--overview-tree-stage-col) var(--overview-tree-root-col) minmax(0, 1fr) !important;
+  grid-gap: var(--overview-tree-gap) !important;
+  gap: var(--overview-tree-gap) !important;
+  align-items: stretch;
+}
+
+.overviewPage .overviewTreeStages {
+  justify-content: center;
+  gap: clamp(3px, 0.6vh, 5px) !important;
+}
+
+.overviewPage .overviewTreeStageButton {
+  min-height: clamp(42px, 6vh, 72px) !important;
+  padding: clamp(3px, 0.5vw, 7px) !important;
+  border-radius: clamp(5px, 0.5vw, 8px);
+}
+
+.overviewPage .overviewTreeStageButton strong {
+  font-size: clamp(0.58rem, 0.78vw, 0.9rem) !important;
+}
+
+.overviewPage .overviewTreeStageButton span {
+  font-size: clamp(0.48rem, 0.58vw, 0.66rem) !important;
+}
+
+.overviewPage .overviewTreeSelectedWrap {
+  min-height: 0;
+}
+
+.overviewPage .overviewTreeSelected {
+  width: min(100%, var(--overview-tree-root-col)) !important;
+  min-height: clamp(40px, 5.3vh, 56px) !important;
+}
+
+.overviewPage .overviewTreeSelected strong {
+  font-size: clamp(0.62rem, 0.82vw, 0.92rem) !important;
+}
+
+.overviewPage .overviewTreeSelected span {
+  font-size: clamp(0.52rem, 0.64vw, 0.72rem) !important;
+}
+
+.overviewPage .overviewTreeColumns {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+  gap: var(--overview-tree-gap) !important;
+}
+
+.overviewPage .overviewTreeConditionColumn,
+.overviewPage .overviewTreeSegmentsColumn {
+  justify-content: center;
+  min-height: 0;
+}
+
+.overviewPage .overviewTreeBranchRow,
+.overviewPage .overviewTreeSegmentStack {
+  min-height: var(--overview-tree-row-h) !important;
+}
+
+.overviewPage .overviewTreeSegmentStack {
+  gap: clamp(6px, 0.9vh, 12px) !important;
+}
+
+.overviewPage .overviewTreeSegmentRow {
+  grid-template-columns: minmax(0, 1fr) var(--overview-tree-status-col) !important;
+  gap: var(--overview-tree-gap) !important;
+  min-width: 0;
+}
+
+.overviewPage .overviewTreeBox {
+  min-width: 0;
+  min-height: clamp(28px, 4.2vh, 40px) !important;
+  padding: clamp(4px, 0.55vw, 8px) clamp(6px, 0.75vw, 12px) !important;
+  gap: clamp(4px, 0.7vw, 12px) !important;
+}
+
+.overviewPage .overviewTreeBox span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(0.54rem, 0.72vw, 0.82rem) !important;
+}
+
+.overviewPage .overviewTreeBox strong {
+  flex: 0 0 auto;
+  font-size: clamp(0.48rem, 0.64vw, 0.77rem) !important;
+}
+
+.overviewPage .overviewTreeStatus {
+  min-height: clamp(22px, 3.4vh, 30px) !important;
+  padding-inline: clamp(5px, 0.8vw, 12px) !important;
+  font-size: clamp(0.48rem, 0.62vw, 0.76rem) !important;
+}
+
+@media (max-width: 899px) {
+  .dashboardFitPage {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .dashboardFitPage .overviewCanvas {
+    width: 100%;
+    min-height: 100vh;
+    transform: none !important;
+  }
+
+  .dashboardFitPage .overviewBody,
+  .dashboardFitPage .calendarBody,
+  .dashboardFitPage .lifestageBody,
+  .dashboardFitPage .campaignDetailsBody,
+  .dashboardFitPage .subConditionBody {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .dashboardFitPage .glassCard,
+  .dashboardFitPage .metricCard {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dashboardFitPage .lineChart,
+  .dashboardFitPage .campaignDetailsLineChart,
+  .dashboardFitPage .campaignCostChart,
+  .dashboardFitPage .eligibleChart,
+  .dashboardFitPage .subConditionBubbleCanvas,
+  .dashboardFitPage .exportBubbleChart,
+  .dashboardFitPage .exportLabeledDonut,
+  .dashboardFitPage .exportSankeyWrap {
+    min-height: 260px;
+  }
+
+  .dashboardFitPage .summaryTable,
+  .dashboardFitPage .timelineTable {
+    overflow-x: auto;
+  }
 }
 

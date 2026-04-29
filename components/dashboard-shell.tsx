@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Fragment, ReactNode, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { CSSProperties, Fragment, ReactNode, useEffect, useState } from "react";
 
 type DashboardShellProps = {
   children: ReactNode;
@@ -10,14 +10,15 @@ type DashboardShellProps = {
   title: string;
   breadcrumbCurrent: string;
   breadcrumbTrail?: Array<{ label: string; href?: string }>;
-  entityTabs: string[];
+  entityTabs?: string[];
   activeEntityTab?: string;
-  activeNav: "introduction" | "overview" | "calendar" | "lifestage" | "subCondition" | "campaignDetails";
+  activeNav: "introduction" | "clinicalGenerator" | "overview" | "calendar" | "lifestage" | "subCondition" | "campaignDetails";
   defaultNavOpen?: boolean;
   headerTabsClassName?: string;
   bodyClassName?: string;
   eventCalendarHref?: string;
   eventCalendarActive?: boolean;
+  showEventCalendar?: boolean;
   activeConditionStage?: "acquire" | "build" | "contain";
 };
 
@@ -51,6 +52,18 @@ const CampaignIcon = () => (
   </svg>
 );
 
+const ClinicalGeneratorIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 2.75h7.2L19 7.55V21.25H7Zm1.8 1.8v14.9h8.4V8.3h-3.75V4.55Zm6.45 1.25v.7h.7Zm-4.95 5.1h5.4v1.5h-5.4Zm0 3h5.4v1.5h-5.4Zm0 3h3.65v1.5H10.3ZM3.5 6.25h1.8v13.2h-1.8Z" />
+  </svg>
+);
+
+const LogoutIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 4.5h8v2H7v11h6v2H5Zm10.35 3.15 4.35 4.35-4.35 4.35-1.42-1.42 1.94-1.93H10v-2h5.87l-1.94-1.93Z" />
+  </svg>
+);
+
 export function DashboardShell({
   children,
   pageClassName,
@@ -65,10 +78,48 @@ export function DashboardShell({
   bodyClassName,
   eventCalendarHref = "/campaign-calendar",
   eventCalendarActive = false,
+  showEventCalendar = true,
   activeConditionStage,
 }: DashboardShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [navOpen, setNavOpen] = useState(defaultNavOpen);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [dashboardFit, setDashboardFit] = useState({ scale: 1, width: 1920, height: 1080 });
+  const shouldFitDashboard = /overviewPage|calendarPage|lifestagePage|campaignDetailsPage|subConditionPage/.test(pageClassName);
+
+  useEffect(() => {
+    const isAuthenticated = window.sessionStorage.getItem("hvm-authenticated") === "true";
+
+    if (!isAuthenticated) {
+      router.replace("/");
+      return;
+    }
+
+    setAuthChecked(true);
+  }, [router]);
+
+  useEffect(() => {
+    if (!shouldFitDashboard) {
+      return;
+    }
+
+    const updateScale = () => {
+      const widthScale = window.innerWidth / 1920;
+      const heightScale = window.innerHeight / 1080;
+      const nextScale = Math.min(1.45, Math.max(0.64, Math.min(widthScale, heightScale)));
+      const scale = Number(nextScale.toFixed(3));
+      setDashboardFit({
+        scale,
+        width: Math.round(window.innerWidth / scale),
+        height: Math.round(window.innerHeight / scale),
+      });
+    };
+
+    updateScale();
+    window.addEventListener("resize", updateScale);
+    return () => window.removeEventListener("resize", updateScale);
+  }, [shouldFitDashboard]);
 
   useEffect(() => {
     setNavOpen(false);
@@ -93,8 +144,29 @@ export function DashboardShell({
     ? breadcrumbTrail
     : [{ label: breadcrumbCurrent }];
 
+  const handleLogout = () => {
+    window.sessionStorage.removeItem("hvm-authenticated");
+    setNavOpen(false);
+    router.replace("/");
+  };
+
+  if (!authChecked) {
+    return null;
+  }
+
   return (
-    <main className={`${pageClassName} ${navOpen ? "navOpen" : ""}`}>
+    <main
+      className={`${pageClassName} ${shouldFitDashboard ? "dashboardFitPage" : ""} ${navOpen ? "navOpen" : ""}`}
+      style={
+        shouldFitDashboard
+          ? ({
+              "--dashboard-fit-scale": dashboardFit.scale,
+              "--dashboard-fit-width": `${dashboardFit.width}px`,
+              "--dashboard-fit-height": `${dashboardFit.height}px`,
+            } as CSSProperties)
+          : undefined
+      }
+    >
       {navOpen ? (
         <>
           <button
@@ -127,6 +199,16 @@ export function DashboardShell({
                   </span>
                   <span>Overview</span>
                 </Link>
+                {/* <Link
+                  href="/clinical-regulation-generator"
+                  className={`sideNavItem ${activeNav === "clinicalGenerator" ? "active" : ""}`}
+                  onClick={() => setNavOpen(false)}
+                >
+                  <span className="sideNavIcon">
+                    <ClinicalGeneratorIcon />
+                  </span>
+                  <span>Clinical Generator</span>
+                </Link> */}
               </nav>
 
               <div className="navSectionLabel">Conditions</div>
@@ -201,6 +283,26 @@ export function DashboardShell({
                   <span>Campaign Calendar</span>
                 </Link>
               </nav>
+
+              <div className="navSectionLabel">Clinical Guidelines</div>
+              <Link
+                  href="/clinical-regulation-generator"
+                  className={`sideNavItem ${activeNav === "clinicalGenerator" ? "active" : ""}`}
+                  onClick={() => setNavOpen(false)}
+                >
+                  <span className="sideNavIcon">
+                    <ClinicalGeneratorIcon />
+                  </span>
+                  <span>Guidelines Generator</span>
+                </Link>
+              <nav className="navSection sideNavAccount">
+                <button type="button" className="sideNavItem sideNavLogout" onClick={handleLogout}>
+                  <span className="sideNavIcon">
+                    <LogoutIcon />
+                  </span>
+                  <span>Logout</span>
+                </button>
+              </nav>
             </div>
           </aside>
         </>
@@ -238,10 +340,9 @@ export function DashboardShell({
             <div className="introTitleWrap">
               <h1>{title}</h1>
               <p>
-                <Link href="/">Home</Link>
-                {breadcrumbItems.map((item) => (
+                {breadcrumbItems.map((item, index) => (
                   <Fragment key={item.label}>
-                    <span>→</span>
+                    {index > 0 ? <span>→</span> : null}
                     {item.href ? <Link href={item.href}>{item.label}</Link> : <span>{item.label}</span>}
                   </Fragment>
                 ))}
@@ -250,25 +351,29 @@ export function DashboardShell({
           </div>
 
           <div className="introHeaderActions">
-            <div className={`entityTabs ${headerTabsClassName ?? ""}`} aria-label="Entity tabs">
-              {entityTabs.map((pill) => (
-                <button
-                  key={pill}
-                  className={pill === activeEntityTab ? "entityTab active" : "entityTab"}
-                  type="button"
-                >
-                  {pill}
-                </button>
-              ))}
-            </div>
+            {entityTabs?.length ? (
+              <div className={`entityTabs ${headerTabsClassName ?? ""}`} aria-label="Entity tabs">
+                {entityTabs.map((pill) => (
+                  <button
+                    key={pill}
+                    className={pill === activeEntityTab ? "entityTab active" : "entityTab"}
+                    type="button"
+                  >
+                    {pill}
+                  </button>
+                ))}
+              </div>
+            ) : null}
 
-            <Link
-              href={eventCalendarHref}
-              className={`calendarButton ${eventCalendarActive ? "calendarButtonActive" : ""}`}
-            >
-              <span aria-hidden="true">🗓</span>
-              <span>Event Calendar</span>
-            </Link>
+            {showEventCalendar ? (
+              <Link
+                href={eventCalendarHref}
+                className={`calendarButton ${eventCalendarActive ? "calendarButtonActive" : ""}`}
+              >
+                <span aria-hidden="true">🗓</span>
+                <span>Event Calendar</span>
+              </Link>
+            ) : null}
           </div>
         </header>
 

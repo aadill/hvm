@@ -2,15 +2,15 @@ import Link from "next/link";
 import { DashboardShell } from "../../components/dashboard-shell";
 
 const entityTabs = [
-  "SSMC",
-  "SEHA",
-  "SEHA Clinics",
-  "PureLab",
-  "Daman",
-  "Rafed",
-  "TMO",
-  "One Health",
-  "TLC",
+  "Entity 1",
+  "Entity 2",
+  "Entity 3",
+  "Entity 4",
+  "Entity 5",
+  "Entity 6",
+  "Entity 7",
+  "Entity 8",
+  "Entity 9",
 ];
 
 const metricCards = [
@@ -87,7 +87,7 @@ export default function CampaignCalendarPage() {
       title="Campaign Calendar"
       breadcrumbCurrent="Campaign Calendar"
       entityTabs={entityTabs}
-      activeEntityTab="SSMC"
+      activeEntityTab="Entity 1"
       activeNav="overview"
       headerTabsClassName="overviewTabs"
       bodyClassName="calendarBody"
